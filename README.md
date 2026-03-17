@@ -1,11 +1,4 @@
-```
-  ██████╗ ██████╗ ██╗██████╗  ██████╗ ██╗   ██╗ █████╗ ██████╗ ██████╗
- ██╔════╝ ██╔══██╗██║██╔══██╗██╔════╝ ██║   ██║██╔══██╗██╔══██╗██╔══██╗
- ██║  ███╗██████╔╝██║██║  ██║██║  ███╗██║   ██║███████║██████╔╝██║  ██║
- ██║   ██║██╔══██╗██║██║  ██║██║   ██║██║   ██║██╔══██║██╔══██╗██║  ██║
- ╚██████╔╝██║  ██║██║██████╔╝╚██████╔╝╚██████╔╝██║  ██║██║  ██║██████╔╝
-  ╚═════╝ ╚═╝  ╚═╝╚═╝╚═════╝  ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝
-```
+#OUR PRIJECT..
 
 # GridGuard — AI-Powered Cyber Resilience for Smart Energy Infrastructure
 
@@ -135,9 +128,9 @@ Open http://localhost:3000 in your browser.
 
 ---
 
-## Evaluation Criteria Coverage
+## Criterion,Feauture overview of our project 
 
-| Hackathon Criterion | GridGuard Feature |
+| Criterion | GridGuard Feature |
 |---|---|
 | **Cybersecurity** | IsolationForest detection, JWT RBAC, immutable audit trail, 4 attack type classifiers |
 | **AI/ML Innovation** | SHAP explainability, feature engineering, IsolationForest with rolling buffers |
