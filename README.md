@@ -1,4 +1,4 @@
-#OUR PRIJECT..
+
 
 # GridGuard — AI-Powered Cyber Resilience for Smart Energy Infrastructure
 
