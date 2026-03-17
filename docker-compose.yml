@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  mqtt_broker:
+    image: eclipse-mosquitto:2
+    container_name: gridguard_mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: unless-stopped
+
+  data_simulator:
+    build: ./simulator
+    container_name: gridguard_simulator
+    depends_on:
+      - mqtt_broker
+    environment:
+      - BROKER_HOST=mqtt_broker
+    restart: unless-stopped
+
+  ai_engine:
+    build: ./ai_engine
+    container_name: gridguard_ai
+    depends_on:
+      - mqtt_broker
+      - data_simulator
+    volumes:
+      - ./data:/app/../data
+    environment:
+      - BROKER_HOST=mqtt_broker
+      - DB_PATH=/app/../data/gridguard.db
+    restart: unless-stopped
+
+  api_server:
+    build: ./api
+    container_name: gridguard_api
+    ports:
+      - "5000:5000"
+    depends_on:
+      - ai_engine
+    volumes:
+      - ./data:/app/../data
+    environment:
+      - BROKER_HOST=mqtt_broker
+      - DB_PATH=/app/../data/gridguard.db
+      - JWT_SECRET=gridguard-jwt-secret-2024
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    container_name: gridguard_dashboard
+    ports:
+      - "3000:80"
+    depends_on:
+      - api_server
+    restart: unless-stopped
